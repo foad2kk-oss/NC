@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معادلة شهادة الطب المصرية في أمريكا | Florida Medical Evaluation</title>
+  <style>
+    :root {
+      --primary: #1a3c6e;
+      --secondary: #c8102e;
+      --accent: #f0a500;
+      --light: #f4f7fb;
+      --white: #ffffff;
+      --text: #222;
+      --muted: #5a6a7a;
+      --border: #d0dce8;
+      --success: #1d7d3a;
+      --card-shadow: 0 4px 24px rgba(26,60,110,0.10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d2550 100%);
+      color: var(--white);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--secondary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text h1 { font-size: 1.2rem; font-weight: 700; }
+    .logo-text p  { font-size: .75rem; opacity: .8; }
+
+    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    nav a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: .88rem;
+      transition: background .2s, color .2s;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,.15);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a3c6e 0%, #c8102e 100%);
+      color: white;
+      padding: 80px 24px 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      background: rgba(255,255,255,.05);
+      border-radius: 50%;
+    }
+    .hero h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 16px; line-height: 1.3; }
+    .hero p  { font-size: 1.1rem; opacity: .9; max-width: 680px; margin: 0 auto 32px; }
+    .hero-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: .85rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-title h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section-title p { color: var(--muted); font-size: 1rem; }
+    .section-title .underline {
+      width: 60px; height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* ── STEPS TIMELINE ── */
+    .steps { position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute;
+      right: 28px;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+      border-radius: 3px;
+    }
+    .step-item {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 36px;
+      position: relative;
+    }
+    .step-num {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(26,60,110,.35);
+      order: 2;
+      position: relative;
+      z-index: 1;
+    }
+    .step-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      flex: 1;
+      box-shadow: var(--card-shadow);
+      border-right: 4px solid var(--primary);
+      order: 1;
+      transition: transform .2s;
+    }
+    .step-card:hover { transform: translateX(-4px); }
+    .step-card h4 { font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+    .step-card p  { color: var(--muted); font-size: .92rem; }
+    .step-card .tag {
+      display: inline-block;
+      background: #eef3fb;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: .78rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-card ul { margin-top: 10px; padding-right: 18px; }
+    .step-card ul li { color: var(--muted); font-size: .9rem; margin-bottom: 4px; }
+
+    /* ── CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      transition: transform .2s, box-shadow .2s;
+      border-top: 4px solid var(--primary);
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,60,110,.18); }
+    .card-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .card h4 { font-size: 1.05rem; color: var(--primary); font-weight: 700; margin-bottom: 10px; }
+    .card p  { color: var(--muted); font-size: .88rem; }
+    .card.red   { border-top-color: var(--secondary); }
+    .card.gold  { border-top-color: var(--accent); }
+    .card.green { border-top-color: var(--success); }
+
+    /* ── INFO TABLE ── */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+    .info-table thead tr { background: var(--primary); color: white; }
+    .info-table th, .info-table td {
+      padding: 14px 18px;
+      text-align: right;
+      font-size: .92rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-table tbody tr:hover { background: #f0f5fc; }
+    .info-table .badge-cell {
+      background: #e8f4ee;
+      color: var(--success);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .info-table .badge-warn {
+      background: #fef9e7;
+      color: #b07d00;
+    }
+    .info-table .badge-red {
+      background: #fdecea;
+      color: var(--secondary);
+    }
+
+    /* ── USMLE SECTION ── */
+    .usmle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .usmle-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      gap: 16px;
+    }
+    .usmle-step-badge {
+      width: 54px;
+      min-width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: white;
+    }
+    .s1 { background: #1a3c6e; }
+    .s2 { background: #c8102e; }
+    .s3 { background: #f0a500; color: #333 !important; }
+    .usmle-card h4 { font-size: 1rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .usmle-card p  { font-size: .88rem; color: var(--muted); }
+    .usmle-card .score {
+      display: inline-block;
+      margin-top: 10px;
+      background: #f0f5fc;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: .85rem;
+    }
+
+    /* ── FLORIDA SECTION ── */
+    .florida-wrap { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow); overflow: hidden; }
+    .florida-header {
+      background: linear-gradient(135deg, #00838a, #005f61);
+      color: white;
+      padding: 28px 32px;
+    }
+    .florida-header h4 { font-size: 1.4rem; font-weight: 800; }
+    .florida-header p  { opacity: .85; font-size: .95rem; margin-top: 6px; }
+    .florida-body { padding: 28px 32px; }
+    .uni-list { list-style: none; }
+    .uni-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .uni-list li:last-child { border-bottom: none; }
+    .uni-icon { font-size: 1.8rem; margin-top: 2px; }
+    .uni-info h5 { font-size: 1rem; color: var(--primary); font-weight: 700; }
+    .uni-info p  { font-size: .85rem; color: var(--muted); margin-top: 3px; }
+    .uni-info .uni-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .uni-tag {
+      background: #eef3fb;
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+
+    /* ── COST SECTION ── */
+    .cost-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .cost-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+    }
+    .cost-card .amount {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+    .cost-card p { font-size: .84rem; color: var(--muted); }
+    .cost-card h5 { font-size: .95rem; font-weight: 700; color: var(--text); }
+
+    /* ── TIMELINE BAR ── */
+    .timeline-bar {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+    }
+    .tl-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tl-label { min-width: 160px; font-size: .88rem; font-weight: 600; color: var(--primary); }
+    .tl-bar-wrap { flex: 1; background: #eef3fb; border-radius: 6px; height: 24px; position: relative; }
+    .tl-bar {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding-right: 10px;
+      font-size: .76rem;
+      color: white;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── FAQ ── */
+    .faq-item {
+      background: white;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--primary);
+      user-select: none;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: #f4f7fb; }
+    .faq-q .arrow { transition: transform .3s; font-size: 1.1rem; }
+    .faq-q.open .arrow { transform: rotate(180deg); }
+    .faq-a {
+      padding: 0 22px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .35s;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .faq-a.open { max-height: 300px; padding: 0 22px 18px; }
+
+    /* ── CALCULATOR ── */
+    .calc-wrap {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--card-shadow);
+      max-width: 600px;
+      margin: auto;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary); }
+    .form-group select, .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: .95rem;
+      font-family: inherit;
+      transition: border-color .2s;
+      background: #fafcff;
+      direction: rtl;
+    }
+    .form-group select:focus, .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0d2550);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: transform .2s, box-shadow .2s;
+      font-family: inherit;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,60,110,.35); }
+    .result-box {
+      margin-top: 24px;
+      background: #f0f8ff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      display: none;
+    }
+    .result-box h4 { color: var(--primary); font-size: 1.1rem; margin-bottom: 12px; }
+    .result-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #d0dce8; font-size: .9rem; }
+    .result-row:last-child { border-bottom: none; font-weight: 700; color: var(--primary); font-size: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: 32px 24px;
+      margin-top: 40px;
+    }
+    footer p { font-size: .88rem; margin-bottom: 6px; }
+    footer .disclaimer {
+      max-width: 700px;
+      margin: 12px auto 0;
+      font-size: .78rem;
+      opacity: .65;
+      line-height: 1.6;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 1.6rem; }
+      .steps::before { display: none; }
+      .step-item { flex-direction: column; }
+      .step-num { order: 1; align-self: flex-start; }
+      .step-card { order: 2; }
+      nav a { padding: 6px 10px; font-size: .8rem; }
+    }
+
+    .bg-light { background: #edf2fb; }
+    .section-alt { background: white; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <h1>MedEquiv USA</h1>
+        <p>معادلة الطب المصري في أمريكا</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#steps" class="active">الخطوات</a>
+      <a href="#usmle">USMLE</a>
+      <a href="#florida">فلوريدا</a>
+      <a href="#costs">التكاليف</a>
+      <a href="#calc">الحاسبة</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero">
+  <h2>معادلة شهادة الطب المصرية<br>في الولايات المتحدة الأمريكية 🇪🇬 🇺🇸</h2>
+  <p>دليل شامل ومحدّث لخطوات الاعتراف بشهادة الطب من مصر وإجراءات التقييم للالتحاق بالريزيدنسي في جامعات فلوريدا</p>
+  <div class="hero-badges">
+    <span class="badge">🎓 ECFMG Certification</span>
+    <span class="badge">📋 USMLE Steps 1 · 2 · 3</span>
+    <span class="badge">🌴 Florida Residency</span>
+    <span class="badge">📊 WES Evaluation</span>
+  </div>
+</section>
+
+<!-- ══════════════════ OVERVIEW CARDS ══════════════════ -->
+<div class="section" id="overview">
+  <div class="section-title">
+    <h3>نظرة عامة على العملية</h3>
+    <p>اعتراف أمريكا بشهادة الطب الأجنبية يمر عبر مراحل محددة ومنظمة</p>
+    <div class="underline"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">📜</div>
+      <h4>تقييم الشهادة (WES / ECE)</h4>
+      <p>تقييم درجاتك الأكاديمية وشهادة MBBCh من هيئات معترف بها مثل WES أو ECE لترجمتها إلى معادلها الأمريكي.</p>
+    </div>
+    <div class="card red">
+      <div class="card-icon">🏛️</div>
+      <h4>ECFMG Certification</h4>
+      <p>الشهادة الإلزامية من هيئة اعتماد الأطباء الأجانب Educational Commission for Foreign Medical Graduates قبل الريزيدنسي.</p>
+    </div>
+    <div class="card gold">
+      <div class="card-icon">📝</div>
+      <h4>اختبارات USMLE</h4>
+      <p>اجتياز المراحل الثلاث Step 1 و Step 2 CK و Step 3 شرط أساسي للحصول على الترخيص الطبي الأمريكي.</p>
+    </div>
+    <div class="card green">
+      <div class="card-icon">🩺</div>
+      <h4>برنامج الريزيدنسي</h4>
+      <p>التقديم عبر ERAS والمطابقة عبر NRMP للانضمام لبرنامج تدريبي معتمد في الجامعات الأمريكية.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ STEPS ══════════════════ -->
+<div style="background:#edf2fb;">
+<div class="section" id="steps">
+  <div class="section-title">
+    <h3>خطوات معادلة شهادة الطب المصرية</h3>
+    <p>اتبع هذه الخطوات بالترتيب لضمان اعتراف سليم بشهادتك</p>
+    <div class="underline"></div>
+  </div>
+  <div class="steps">
+
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-card">
+        <span class="tag">التقييم الأكاديمي</span>
+        <h4>تقديم الوثائق لتقييم الشهادة</h4>
+        <p>أرسل وثائقك الأكاديمية لإحدى الهيئات المعتمدة للحصول على تقرير تقييم يُعادل شهادتك بالنظام الأمريكي.</p>
+        <ul>
+          <li>🔹 شهادة MBBCh مُترجمة ومعتمدة</li>
+          <li>🔹 كشف الدرجات من الجامعة</li>
+          <li>🔹 شهادة الإنهاء من نقابة الأطباء</li>
+          <li>🔹 جواز السفر ووثائق الهوية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-card">
+        <span class="tag">ECFMG</span>
+        <h4>التسجيل في ECFMG والتحقق من الشهادة</h4>
+        <p>التسجيل في موقع ECFMG وتقديم طلب التحقق من شهادة الطب عبر نظام EPDVS الإلكتروني مباشرة من جامعتك في مصر.</p>
+        <ul>
+          <li>🔹 رسوم التسجيل حوالي $140</li>
+          <li>🔹 التحقق يستغرق 8-12 أسبوعاً</li>
+          <li>🔹 التنسيق مع مكتب السجلات بالجامعة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-card">
+        <span class="tag">اختبارات اللغة</span>
+        <h4>إثبات الكفاءة في اللغة الإنجليزية</h4>
+        <p>قدّم أحد الاختبارات المعتمدة لإثبات إتقانك للإنجليزية كمتطلب أساسي للقبول في برامج الريزيدنسي.</p>
+        <ul>
+          <li>🔹 TOEFL iBT: درجة لا تقل عن 100</li>
+          <li>🔹 IELTS Academic: 7.0 فأكثر</li>
+          <li>🔹 بعض البرامج تقبل OET</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-card">
+        <span class="tag">USMLE Step 1</span>
+        <h4>اجتياز USMLE Step 1</h4>
+        <p>الخطوة الأولى في سلسلة اختبارات الترخيص الأمريكي. تشمل العلوم الأساسية الطبية ومدتها 8 ساعات في مركز Prometric.</p>
+        <ul>
+          <li>🔹 280 سؤال اختيار من متعدد</li>
+          <li>🔹 النتائج: Pass/Fail</li>
+          <li>🔹 رسوم التقديم: $660</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-card">
+        <span class="tag">USMLE Step 2 CK</span>
+        <h4>اجتياز USMLE Step 2 CK</h4>
+        <p>اختبار المهارات السريرية والتشخيص ويقيّم قدرتك على التعامل مع الحالات الطبية العملية.</p>
+        <ul>
+          <li>🔹 318 سؤال في 9 ساعات</li>
+          <li>🔹 درجة تنافسية مطلوبة (240+)</li>
+          <li>🔹 رسوم التقديم: $660</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">6</div>
+      <div class="step-card">
+        <span class="tag">التقديم للريزيدنسي</span>
+        <h4>التقديم عبر ERAS والمطابقة NRMP</h4>
+        <p>التقديم لبرامج الريزيدنسي عبر نظام ERAS الإلكتروني ثم المشاركة في Match عبر NRMP للحصول على مكان تدريبي.</p>
+        <ul>
+          <li>🔹 التقديم يفتح في سبتمبر</li>
+          <li>🔹 Match Day في مارس</li>
+          <li>🔹 الاستعداد بـ LOR وـ Personal Statement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">7</div>
+      <div class="step-card">
+        <span class="tag">الترخيص النهائي</span>
+        <h4>USMLE Step 3 والترخيص الطبي</h4>
+        <p>يُجتاز عادةً في السنة الأولى من الريزيدنسي ويمنح ترخيص ممارسة الطب دون إشراف في الولايات المتحدة.</p>
+        <ul>
+          <li>🔹 490 سؤال على يومين</li>
+          <li>🔹 يتضمن CCS scenarios</li>
+          <li>🔹 رسوم التقديم: $895</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════ USMLE ══════════════════ -->
+<div class="section" id="usmle">
+  <div class="section-title">
+    <h3>اختبارات USMLE بالتفصيل</h3>
+    <p>مسار الترخيص الطبي الأمريكي للأطباء الأجانب IMG</p>
+    <div class="underline"></div>
+  </div>
+  <div class="usmle-grid">
+    <div class="usmle-card">
+      <div class="usmle-step-badge s1">S1</div>
+      <div>
+        <h4>Step 1 — العلوم الأساسية</h4>
+        <p>يقيّم فهم العلوم الطبية الأساسية (تشريح، فسيولوجيا، بيوكيمياء، فارماكولوجيا، مرض، ميكروبيولوجيا). النتيجة الآن Pass/Fail.</p>
+        <span class="score">📅 8 ساعات | 280 سؤال</span>
+      </div>
+    </div>
+    <div class="usmle-card">
+      <div class="usmle-step-badge s2">S2</div>
+      <div>
+        <h4>Step 2 CK — المهارات السريرية</h4>
+        <p>يقيّم المعرفة السريرية والتشخيص والعلاج ومنع المضاعفات. الدرجة عددية وتؤثر كثيراً على قبول الريزيدنسي.</p>
+        <span class="score">📅 9 ساعات | 318 سؤال | هدف 240+</span>
+      </div>
+    </div>
+    <div class="usmle-card">
+      <div class="usmle-step-badge s3">S3</div>
+      <div>
+        <h4>Step 3 — الممارسة المستقلة</h4>
+        <p>اختبار بيوميين يتضمن أسئلة MCQ وحالات CCS تفاعلية. يُجتاز عادةً خلال الريزيدنسي للحصول على الترخيص الكامل.</p>
+        <span class="score">📅 يومان | 490 سؤال + CCS</span>
+      </div>
+    </div>
+  </div>
+
+  <br><br>
+  <div class="section-title" style="margin-bottom:24px;">
+    <h3 style="font-size:1.3rem;">جدول مقارنة متطلبات الريزيدنسي للـ IMG</h3>
+    <div class="underline"></div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>التخصص</th>
+          <th>متوسط Step 2 CK</th>
+          <th>سنوات التخرج</th>
+          <th>USMLE Attempts</th>
+          <th>صعوبة IMG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Internal Medicine</td>
+          <td><span class="badge-cell">240-250</span></td>
+          <td>ما قبل 5 سنوات</td>
+          <td>غير محدد</td>
+          <td><span class="badge-cell">متوسطة</span></td>
+        </tr>
+        <tr>
+          <td>Family Medicine</td>
+          <td><span class="badge-cell">235-245</span></td>
+          <td>ما قبل 7 سنوات</td>
+          <td>غير محدد</td>
+          <td><span class="badge-cell">منخفضة</span></td>
+        </tr>
+        <tr>
+          <td>Psychiatry</td>
+          <td><span class="badge-cell">235-245</span></td>
+          <td>ما قبل 5 سنوات</td>
+          <td>غير محدد</td>
+          <td><span class="badge-cell">متوسطة</span></td>
+        </tr>
+        <tr>
+          <td>Pediatrics</td>
+          <td><span class="badge-cell">240-250</span></td>
+          <td>ما قبل 5 سنوات</td>
+          <td>لا يزيد عن 3</td>
+          <td><span class="badge-warn">مرتفعة</span></td>
+        </tr>
+        <tr>
+          <td>Surgery</td>
+          <td><span class="badge-cell">248+</span></td>
+          <td>ما قبل 3 سنوات</td>
+          <td>محاولة واحدة</td>
+          <td><span class="badge-red">صعب جداً</span></td>
+        </tr>
+        <tr>
+          <td>Radiology</td>
+          <td><span class="badge-cell">250+</span></td>
+          <td>ما قبل 3 سنوات</td>
+          <td>محاولة واحدة</td>
+          <td><span class="badge-red">صعب جداً</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════ FLORIDA ══════════════════ -->
+<div style="background:#edf2fb;">
+<div class="section" id="florida">
+  <div class="section-title">
+    <h3>جامعات فلوريدا وطرق التقييم</h3>
+    <p>أبرز مؤسسات الريزيدنسي الطبي في ولاية فلوريدا للأطباء الأجانب</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="florida-wrap">
+    <div class="florida-header">
+      <h4>🌴 ولاية فلوريدا — Florida</h4>
+      <p>تُعدّ فلوريدا من أكثر الولايات استقبالاً لأطباء IMG، خاصةً في تخصصات الطب الداخلي والطب النفسي وطب الأسرة</p>
+    </div>
+    <div class="florida-body">
+      <ul class="uni-list">
+        <li>
+          <div class="uni-icon">🏥</div>
+          <div class="uni-info">
+            <h5>University of Florida (UF) — Gainesville & Jacksonville</h5>
+            <p>من أعرق جامعات فلوريدا وتضم برامج ريزيدنسي متعددة معتمدة من ACGME. قبول قوي من IMG مع Step 2 ≥ 240.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Internal Medicine</span>
+              <span class="uni-tag">Pediatrics</span>
+              <span class="uni-tag">Surgery</span>
+              <span class="uni-tag">IMG-Friendly</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="uni-icon">🌟</div>
+          <div class="uni-info">
+            <h5>University of Miami / Jackson Memorial Hospital</h5>
+            <p>مستشفى جاكسون ميموريال يستقبل نسبة كبيرة من IMG. موقعه في ميامي يجعله مناسباً للمتحدثين بالعربية والإسبانية.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Internal Medicine</span>
+              <span class="uni-tag">Family Medicine</span>
+              <span class="uni-tag">Psychiatry</span>
+              <span class="uni-tag">ميامي</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="uni-icon">🎓</div>
+          <div class="uni-info">
+            <h5>Florida International University (FIU) — Herbert Wertheim COM</h5>
+            <p>جامعة حديثة في ميامي وجزء من نظام جامعات ولاية فلوريدا. برامجها تُشجع تنوع الخلفيات الثقافية.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Family Medicine</span>
+              <span class="uni-tag">Internal Medicine</span>
+              <span class="uni-tag">Community Focus</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="uni-icon">🏛️</div>
+          <div class="uni-info">
+            <h5>University of South Florida (USF) — Tampa</h5>
+            <p>مركز طبي كبير في تامبا. برنامج الطب الداخلي يقبل IMG بنسبة ملحوظة وله سمعة ممتازة في التدريب.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Internal Medicine</span>
+              <span class="uni-tag">Psychiatry</span>
+              <span class="uni-tag">تامبا</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="uni-icon">🌐</div>
+          <div class="uni-info">
+            <h5>AdventHealth / Florida Hospital — Orlando</h5>
+            <p>شبكة مستشفيات كبيرة في أورلاندو تضم برامج ريزيدنسي معتمدة وتُعدّ من الخيارات IMG-Friendly في وسط فلوريدا.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Internal Medicine</span>
+              <span class="uni-tag">أورلاندو</span>
+              <span class="uni-tag">IMG-Friendly</span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="uni-icon">🔬</div>
+          <div class="uni-info">
+            <h5>Florida Atlantic University (FAU) — Boca Raton</h5>
+            <p>جامعة فلوريدا الأطلسية تضم كلية طب ناشئة بالشراكة مع مراكز طبية كبرى في جنوب فلوريدا.</p>
+            <div class="uni-tags">
+              <span class="uni-tag">Family Medicine</span>
+              <span class="uni-tag">جنوب فلوريدا</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <br><br>
+  <div class="section-title" style="margin-bottom:24px;">
+    <h3 style="font-size:1.3rem;">هيئات تقييم الشهادات المعتمدة</h3>
+    <div class="underline"></div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <h4>WES — World Education Services</h4>
+      <p>الأكثر شيوعاً وقبولاً في أمريكا. يُقيّم شهادتك المصرية ويُعادلها بـ MBBS أو MD حسب نوع الشهادة والجامعة. الرسوم حوالي $250.</p>
+    </div>
+    <div class="card red">
+      <div class="card-icon">📋</div>
+      <h4>ECE — Educational Credential Evaluators</h4>
+      <p>هيئة تقييم معتمدة ومقبولة في معظم الجامعات. توفر تقارير Course-by-Course و Document-by-Document.</p>
+    </div>
+    <div class="card gold">
+      <div class="card-icon">🔐</div>
+      <h4>ECFMG — EPDVS System</h4>
+      <p>نظام التحقق من الشهادة مباشرةً من مؤسستك التعليمية. إلزامي لكل طبيب أجنبي يريد ممارسة الطب في أمريكا.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════ TIMELINE ══════════════════ -->
+<div class="section" id="timeline">
+  <div class="section-title">
+    <h3>الجدول الزمني المقدّر للعملية</h3>
+    <p>من بدء التحضير حتى بدء الريزيدنسي</p>
+    <div class="underline"></div>
+  </div>
+  <div class="timeline-bar">
+    <div class="tl-row">
+      <div class="tl-label">تقييم الشهادة (WES)</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:15%;background:#1a3c6e;">2-3 شهور</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-label">ECFMG Verification</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:20%;background:#2a5298;">3-4 شهور</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-label">التحضير لـ Step 1</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:45%;background:#c8102e;">6-18 شهر</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-label">التحضير لـ Step 2 CK</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:35%;background:#d63050;">4-12 شهر</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-label">التقديم عبر ERAS</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:10%;background:#f0a500;color:#333;">3 شهور</div>
+      </div>
+    </div>
+    <div class="tl-row">
+      <div class="tl-label">📅 إجمالي متوسط العملية</div>
+      <div class="tl-bar-wrap">
+        <div class="tl-bar" style="width:90%;background:linear-gradient(90deg,#1a3c6e,#c8102e);font-size:.82rem;">2 إلى 4 سنوات حسب الاستعداد والظروف</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ COSTS ══════════════════ -->
+<div style="background:#edf2fb;">
+<div class="section" id="costs">
+  <div class="section-title">
+    <h3>التكاليف التقديرية</h3>
+    <p>الرسوم الإجمالية المتوقعة للحصول على معادلة الشهادة والريزيدنسي</p>
+    <div class="underline"></div>
+  </div>
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">📄</div>
+      <h5>تقييم WES</h5>
+      <div class="amount">$250</div>
+      <p>Course-by-Course تقرير تفصيلي</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">🏛️</div>
+      <h5>ECFMG Registration</h5>
+      <div class="amount">$140</div>
+      <p>رسوم التسجيل الأولية</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">📝</div>
+      <h5>USMLE Step 1</h5>
+      <div class="amount">$660</div>
+      <p>رسوم التقديم للاختبار</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">🩺</div>
+      <h5>USMLE Step 2 CK</h5>
+      <div class="amount">$660</div>
+      <p>رسوم التقديم للاختبار</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">🎓</div>
+      <h5>USMLE Step 3</h5>
+      <div class="amount">$895</div>
+      <p>يُدفع خلال الريزيدنسي</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">📬</div>
+      <h5>ERAS Applications</h5>
+      <div class="amount">$200-$800</div>
+      <p>حسب عدد البرامج المقدَّم إليها</p>
+    </div>
+    <div class="cost-card">
+      <div style="font-size:1.6rem;">✈️</div>
+      <h5>مصاريف المقابلات</h5>
+      <div class="amount">$500-$2000</div>
+      <p>سفر وإقامة للمقابلات</p>
+    </div>
+    <div class="cost-card" style="border: 2px solid var(--primary);">
+      <div style="font-size:1.6rem;">💰</div>
+      <h5>الإجمالي التقديري</h5>
+      <div class="amount" style="color:var(--secondary);">$3,500+</div>
+      <p>لا تشمل مواد الدراسة والإقامة</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════ CALCULATOR ══════════════════ -->
+<div class="section" id="calc">
+  <div class="section-title">
+    <h3>حاسبة خطة التقديم</h3>
+    <p>أدخل بياناتك للحصول على خطة مخصصة وتقدير التكاليف</p>
+    <div class="underline"></div>
+  </div>
+  <div class="calc-wrap">
+    <div class="form-group">
+      <label>🎓 سنة التخرج من كلية الطب</label>
+      <select id="gradYear">
+        <option value="">-- اختر السنة --</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+        <option value="2017">2017 أو قبلها</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>🏥 التخصص المستهدف</label>
+      <select id="specialty">
+        <option value="">-- اختر التخصص --</option>
+        <option value="im">Internal Medicine</option>
+        <option value="fm">Family Medicine</option>
+        <option value="psych">Psychiatry</option>
+        <option value="peds">Pediatrics</option>
+        <option value="surg">Surgery</option>
+        <option value="rad">Radiology</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>📝 هل اجتزت Step 1؟</label>
+      <select id="step1">
+        <option value="no">لم أبدأ بعد</option>
+        <option value="prep">في مرحلة التحضير</option>
+        <option value="pass">اجتزته (Pass)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>📊 درجة Step 2 CK المتوقعة أو الفعلية</label>
+      <select id="step2score">
+        <option value="na">لم أجتزه بعد</option>
+        <option value="low">أقل من 230</option>
+        <option value="avg">230 - 245</option>
+        <option value="high">246 - 255</option>
+        <option value="excellent">256+</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>🌴 المدن المفضلة في فلوريدا</label>
+      <select id="city">
+        <option value="miami">ميامي / جنوب فلوريدا</option>
+        <option value="orlando">أورلاندو / وسط فلوريدا</option>
+        <option value="tampa">تامبا / الغرب</option>
+        <option value="gainesville">غينسفيل / شمال فلوريدا</option>
+        <option value="any">أي مكان في فلوريدا</option>
+      </select>
+    </div>
+    <button class="btn-primary" onclick="calculate()">⚡ احسب خطتك الآن</button>
+    <div class="result-box" id="resultBox">
+      <h4>📋 خطتك المقترحة</h4>
+      <div id="resultContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FAQ ══════════════════ -->
+<div style="background:#edf2fb;">
+<div class="section" id="faq">
+  <div class="section-title">
+    <h3>الأسئلة الشائعة</h3>
+    <p>إجابات على أكثر الأسئلة تكراراً من الأطباء المصريين</p>
+    <div class="underline"></div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      هل تُعترف بشهادة MBBCh المصرية في أمريكا مباشرةً؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      لا تُعترف تلقائياً. يجب المرور بعملية التقييم عبر ECFMG وWES، واجتياز اختبارات USMLE، والحصول على مكان في برنامج ريزيدنسي معتمد. شهادة MBBCh من الجامعات المصرية المعترف بها تُعادل MBBS في أمريكا.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      ما الجامعات المصرية التي تعترف بها ECFMG؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      تعترف ECFMG بغالبية الجامعات المصرية الحكومية كجامعة القاهرة، الإسكندرية، عين شمس، المنصورة، أسيوط، طنطا، والزقازيق. يمكن التحقق من قائمة المؤسسات المعترف بها عبر موقع ECFMG.org في قاعدة بيانات IMED.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      كم يستغرق وقت المعالجة في WES؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      عادةً من 7 إلى 11 أسبوعاً للخدمة العادية، و3 إلى 7 أيام للخدمة السريعة مقابل رسوم إضافية. يُنصح بالبدء مبكراً لتجنب التأخير في مواعيد التقديم.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      هل يمكنني التقديم على الريزيدنسي في فلوريدا دون ECFMG Certificate؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      لا. شهادة ECFMG شرط إلزامي لجميع الأطباء الأجانب (IMG) للتقديم على برامج الريزيدنسي في أمريكا. يجب إنهاؤها قبل التقديم عبر ERAS.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      ما هي فرص IMG في الحصول على مكان في فلوريدا؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      فلوريدا من أفضل الولايات للـ IMG، خاصةً في تخصصات Internal Medicine وFamily Medicine وPsychiatry. نسبة قبول IMG في بعض برامج فلوريدا تتجاوز 40%. الدرجات العالية في Step 2 CK والتجارب البحثية تزيد فرصك بشكل كبير.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      هل أحتاج إلى تأشيرة خاصة لممارسة الريزيدنسي؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      معظم IMG يحضرون الريزيدنسي بتأشيرة J-1 Exchange Visitor Visa التي تُدعمها ECFMG. البديل هو تأشيرة H-1B لكنها أصعب الحصول عليها. تأشيرة J-1 تُلزمك بالعودة لبلدك سنتين بعد انتهاء الريزيدنسي ما لم تحصل على إعفاء (Waiver).
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">
+      ما المقصود بـ "سنة التخرج" وكيف تؤثر على القبول؟
+      <span class="arrow">▼</span>
+    </div>
+    <div class="faq-a">
+      كثير من برامج الريزيدنسي تضع حداً أقصى لعدد سنوات منذ التخرج، عادةً 5 إلى 7 سنوات. كلما كانت شهادتك أحدث كانت فرصك أفضل. إذا مضى على تخرجك أكثر من 5 سنوات، فالتخصصات مثل Family Medicine وPsychiatry قد تكون خياراً أنسب.
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <p>🏥 MedEquiv USA — دليل معادلة الطب المصري في أمريكا</p>
+  <p>للأغراض التعليمية والإرشادية فقط · 2025</p>
+  <div class="disclaimer">
+    تنويه: المعلومات الواردة في هذا الموقع للأغراض التعليمية والإرشادية العامة فقط. قد تتغير المتطلبات والرسوم والسياسات. يُنصح دائماً بالرجوع إلى المواقع الرسمية لـ ECFMG وUSMLE وBoardVitals والجامعات المعنية للحصول على أحدث المعلومات الدقيقة. لا يُعدّ هذا الموقع استشارة قانونية أو أكاديمية رسمية.
+  </div>
+</footer>
+
+<script>
+  // ── FAQ Toggle ──
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q.open').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      ans.classList.add('open');
+      el.classList.add('open');
+    }
+  }
+
+  // ── Calculator ──
+  function calculate() {
+    const gradYear  = document.getElementById('gradYear').value;
+    const specialty = document.getElementById('specialty').value;
+    const step1     = document.getElementById('step1').value;
+    const step2     = document.getElementById('step2score').value;
+    const city      = document.getElementById('city').value;
+
+    if (!gradYear || !specialty) {
+      alert('يرجى تعبئة سنة التخرج والتخصص على الأقل');
+      return;
+    }
+
+    const yearsSince = 2025 - parseInt(gradYear);
+
+    const specialtyNames = {
+      im: 'Internal Medicine', fm: 'Family Medicine',
+      psych: 'Psychiatry', peds: 'Pediatrics',
+      surg: 'Surgery', rad: 'Radiology'
+    };
+
+    const cityUnis = {
+      miami: 'University of Miami / Jackson Memorial, FIU',
+      orlando: 'AdventHealth Orlando, UCF Health',
+      tampa: 'University of South Florida (USF)',
+      gainesville: 'University of Florida (UF)',
+      any: 'جميع جامعات فلوريدا'
+    };
+
+    const scoreMap = {
+      na: 'لم يُجتز بعد', low: 'أقل من 230 ⚠️',
+      avg: '230-245 ✅', high: '246-255 ⭐', excellent: '256+ 🌟'
+    };
+
+    let difficulty = 'متوسطة';
+    let tips = [];
+    let cost = 3500;
+
+    if (['surg','rad'].includes(specialty)) { difficulty = 'صعبة جداً للـ IMG'; }
+    else if (['peds'].includes(specialty))  { difficulty = 'صعبة نسبياً'; }
+    else { difficulty = 'جيدة للـ IMG'; }
+
+    if (yearsSince > 5) tips.push('⚠️ مضى على تخرجك أكثر من 5 سنوات — ركّز على FM أو Psychiatry');
+    if (step2 === 'low') tips.push('🎯 ارفع درجة Step 2 فوق 235 قبل التقديم');
+    if (step2 === 'excellent') tips.push('⭐ درجتك ممتازة وتفتح لك خيارات واسعة');
+    if (step1 === 'no') tips.push('📅 ابدأ بالتحضير لـ Step 1 فوراً');
+    tips.push('📋 احصل على توصيات (LOR) من أطباء أمريكيين إن أمكن');
+    tips.push('🔬 الأبحاث المنشورة تُقوّي ملفك كثيراً');
+
+    if (step1 === 'no') cost += 660;
+    if (step2 === 'na') cost += 660;
+
+    const html = `
+      <div class="result-row"><span>التخصص:</span><span>${specialtyNames[specialty]}</span></div>
+      <div class="result-row"><span>فرص IMG في فلوريدا:</span><span>${difficulty}</span></div>
+      <div class="result-row"><span>سنوات منذ التخرج:</span><span>${yearsSince} سنة</span></div>
+      <div class="result-row"><span>Step 2 CK:</span><span>${scoreMap[step2]}</span></div>
+      <div class="result-row"><span>الجامعات الموصى بها:</span><span>${cityUnis[city]}</span></div>
+      <div class="result-row"><span>التكاليف المقدّرة المتبقية:</span><span>~$${cost.toLocaleString()}</span></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:2px solid var(--border);">
+        <strong style="color:var(--primary);">💡 نصائح مخصصة لك:</strong>
+        <ul style="margin-top:8px;padding-right:20px;">
+          ${tips.map(t => `<li style="margin-bottom:6px;font-size:.88rem;color:#444;">${t}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    const box = document.getElementById('resultBox');
+    document.getElementById('resultContent').innerHTML = html;
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ── Smooth scroll for nav ──
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+
+  // ── Intersection observer for nav highlight ──
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
